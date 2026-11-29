@@ -1,0 +1,60 @@
+/* Mooolagi - tambahan gaya Sprint 2 (keranjang, checkout, invoice, pesanan) mengikuti mockup Figma */
+:root { --grape: #6F4189; --grape-soft: #F0E9F6; --grape-dark: #5A3472; }
+.mo-wrap { max-width: 820px; margin: 0 auto 2rem; }
+.mo-panel { background: #fff; border: 2px solid var(--sky-light); border-radius: 22px; padding: 1.6rem; box-shadow: 0 4px 18px rgba(62,111,242,.06); }
+.mo-bar { background: var(--grape-soft); border-radius: 10px; padding: .6rem 1rem; display: flex; justify-content: space-between; font-size: .82rem; font-weight: 700; color: #2d1f3a; }
+.mo-line { border: 1px solid var(--sky-light); border-radius: 14px; padding: 1rem; background: #fff; display: flex; gap: 1rem; align-items: center; margin-top: .9rem; }
+.mo-line .thumb { width: 76px; height: 76px; border-radius: 12px; background: var(--sky-light) center/cover; flex-shrink: 0; }
+.mo-line .nama { font-weight: 700; color: #2d1f3a; font-size: .98rem; }
+.mo-line .meta { font-size: .78rem; color: #555; }
+.mo-kat { display: inline-block; background: var(--grape-soft); color: #444; font-size: .65rem; padding: .1rem .5rem; border-radius: 6px; margin-bottom: .25rem; }
+.mo-price { color: var(--grape); font-weight: 700; }
+.mo-qty { display: inline-flex; border: 1px solid #ddd; border-radius: 6px; overflow: hidden; background: #fff; }
+.mo-qty button { border: 0; background: #fff; width: 26px; font-weight: 700; }
+.mo-qty button:disabled { opacity: .35; }
+.mo-qty span { min-width: 30px; text-align: center; font-size: .85rem; font-weight: 600; line-height: 26px; border-inline: 1px solid #eee; }
+.mo-link-btn { border: 0; background: none; padding: 0; font-size: .72rem; color: #777; text-decoration: underline; }
+.mo-btn-grape { background: var(--grape); color: #fff; border-color: var(--grape); }
+.mo-btn-grape:hover { background: var(--grape-dark); color: #fff; }
+.mo-btn-ghost { background: #fff; color: #333; border: 1px solid #ddd; font-family: inherit; font-weight: 600; font-size: .82rem; padding: .55rem 1rem; }
+.mo-btn-ghost:hover { background: #f6f6f6; color: #111; }
+.mo-sum-row { display: flex; justify-content: space-between; padding: .55rem 0; border-bottom: 1px solid #eee; font-size: .9rem; }
+.mo-sum-total { display: flex; justify-content: space-between; padding-top: .9rem; font-weight: 700; font-size: 1.05rem; }
+.mo-sum-total .mo-price { font-size: 1.15rem; }
+.mo-badge { display: inline-block; font-size: .7rem; font-weight: 700; padding: .2rem .65rem; border-radius: 6px; background: #FFF1CF; color: #8a5a00; }
+.mo-badge.ok { background: #DDF3E7; color: #0E7A4E; }
+.mo-badge.bad { background: #FDE0E0; color: #b3261e; }
+.mo-badge.gray { background: #eee; color: #555; }
+.mo-invoice-tag { display: inline-block; background: var(--grape-soft); font-size: .68rem; font-weight: 700; padding: .15rem .6rem; border-radius: 6px; }
+.mo-table { width: 100%; border: 1px solid var(--sky-light); border-radius: 12px; overflow: hidden; border-collapse: separate; border-spacing: 0; }
+.mo-table th { background: var(--grape-soft); font-size: .75rem; padding: .6rem .8rem; }
+.mo-table td { padding: .7rem .8rem; font-size: .85rem; border-top: 1px solid #eee; vertical-align: top; }
+.mo-table tfoot td { background: var(--grape-soft); font-weight: 700; }
+.mo-rek { background: var(--grape-soft); border: 1px solid #ddd0ea; border-radius: 14px; padding: 1rem 1.2rem; }
+.mo-rek .nomor { font-size: 1.3rem; font-weight: 700; letter-spacing: .05em; color: #2d1f3a; }
+.mo-section-h { font-size: .72rem; font-weight: 700; letter-spacing: .03em; margin: 1.4rem 0 .5rem; }
+.mo-form-label { font-size: .75rem; font-weight: 700; margin-bottom: .25rem; display: block; color: #2d1f3a; }
+.mo-input { width: 100%; border: 1px solid #ddd; border-radius: 8px; padding: .55rem .75rem; font-size: .85rem; background: #fff; }
+.mo-input[readonly] { background: #f7f7f7; }
+.mo-input:focus { outline: none; border-color: var(--grape); box-shadow: 0 0 0 .15rem rgba(111,65,137,.15); }
+.mo-pill { background: #DDF3E7; color: #0E7A4E; font-size: .7rem; padding: .15rem .6rem; border-radius: 6px; }
+@media (max-width: 575px) { .mo-line { flex-wrap: wrap; } }
+
+/* ---- Paket 3: unggah bukti dan Pesanan Saya ---- */
+.mo-price, .mo-sum-total .mo-price { white-space: nowrap; }
+.mo-drop { border: 2px dashed #cdbbe0; background: var(--grape-soft); border-radius: 14px; padding: 1.4rem 1rem; text-align: center; }
+.mo-alert-bad { background: #FDECEC; border: 1px solid #f3b9b6; color: #7a1f1a; border-radius: 12px; padding: .8rem 1rem; font-size: .85rem; }
+.mo-alert-info { background: #FFF6DD; border: 1px solid #f0dca0; color: #6b4a00; border-radius: 12px; padding: .8rem 1rem; font-size: .85rem; }
+.mo-alert-ok { background: #E4F6EC; border: 1px solid #b8e2cb; color: #0E5A39; border-radius: 12px; padding: .8rem 1rem; font-size: .85rem; }
+.mo-tab { font-size: .75rem; font-weight: 700; padding: .35rem .9rem; border-radius: 999px; border: 1px solid #ddd; background: #fff; color: #2d1f3a; }
+.mo-tab:hover { background: #f6f6f6; color: #2d1f3a; }
+.mo-tab.active { background: var(--grape); border-color: var(--grape); color: #fff; }
+.mo-order { border: 1px solid var(--sky-light); border-radius: 14px; overflow: hidden; margin-top: 1rem; }
+.mo-order-head { background: var(--grape-soft); padding: 1rem 1.2rem; }
+.mo-order-body { padding: 1rem 1.2rem 1.2rem; }
+.mo-steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: .5rem; }
+.mo-step { border: 1px solid #ddd; border-radius: 10px; padding: .5rem .4rem; text-align: center; font-size: .68rem; background: #fff; color: #666; }
+.mo-step b { display: block; font-size: .64rem; }
+.mo-step.done { background: var(--grape-soft); color: #2d1f3a; }
+.mo-step.active { background: var(--grape); border-color: var(--grape); color: #fff; }
+@media (max-width: 575px) { .mo-steps { grid-template-columns: repeat(2, 1fr); } }

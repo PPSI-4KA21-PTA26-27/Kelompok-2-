@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\AkunPelanggan;
 use App\Models\Kategori;
+use App\Models\Pesanan;
 use App\Models\Produk;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -74,7 +75,16 @@ class AuthAdminController extends Controller
         $totalKategori = Kategori::count();
         $totalPelanggan = AkunPelanggan::count();
 
-        return view('admin.dashboard', compact('totalProduk', 'totalKategori', 'totalPelanggan'));
+        $menungguValidasi = Pesanan::where('status_pembayaran', 'Menunggu validasi')->count();
+        $sedangDiproses = Pesanan::where('status_pesanan', 'Diproses')->count();
+        $antreanTerbaru = Pesanan::with('pelanggan')
+            ->where('status_pembayaran', 'Menunggu validasi')
+            ->orderBy('tanggal')->limit(5)->get();
+
+        return view('admin.dashboard', compact(
+            'totalProduk', 'totalKategori', 'totalPelanggan',
+            'menungguValidasi', 'sedangDiproses', 'antreanTerbaru'
+        ));
     }
 
     /**
