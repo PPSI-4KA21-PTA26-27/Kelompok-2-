@@ -36,6 +36,7 @@
 
                 <div class="mo-auth desk">
                     @if(Auth::guard('pelanggan')->check())
+                        <a href="{{ route('pesanan.saya') }}" class="mo-btn mo-btn-outline">Pesanan Saya</a>
                         <a href="{{ route('keranjang.index') }}" class="mo-btn mo-btn-outline">Keranjang @if(count(session('keranjang', [])))({{ count(session('keranjang', [])) }})@endif</a>
                         <span class="small fw-semibold">Halo, {{ Auth::guard('pelanggan')->user()->username_nama }}</span>
                         <form action="{{ route('pelanggan.logout') }}" method="POST">
@@ -60,6 +61,7 @@
                 <a href="{{ route('testimoni') }}">Testimoni</a>
                 <a href="{{ route('kontak') }}">Kontak</a>
                 @if(Auth::guard('pelanggan')->check())
+                    <a href="{{ route('pesanan.saya') }}" class="fw-semibold" style="color:var(--meadow)">Pesanan Saya</a>
                     <a href="{{ route('keranjang.index') }}" class="fw-semibold" style="color:var(--meadow)">Keranjang</a>
                     <form action="{{ route('pelanggan.logout') }}" method="POST">@csrf
                         <button type="submit" class="border-0 bg-transparent p-0 fw-semibold" style="color:var(--bubblegum)">Keluar</button></form>

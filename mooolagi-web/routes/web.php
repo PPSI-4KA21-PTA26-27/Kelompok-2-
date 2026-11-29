@@ -32,6 +32,9 @@ Route::middleware('auth:pelanggan')->group(function () {
     Route::get('/checkout', [KeranjangCheckoutController::class, 'checkout'])->name('checkout.form');
     Route::post('/checkout', [KeranjangCheckoutController::class, 'simpanPesanan'])->name('checkout.simpan');
     Route::get('/pesanan/{kode}', [PesananPelangganController::class, 'invoice'])->name('pesanan.invoice');
+    Route::post('/pesanan/{kode}/bukti', [PesananPelangganController::class, 'simpanBukti'])->name('pesanan.bukti');
+    Route::get('/pesanan', [PesananPelangganController::class, 'pesananSaya'])->name('pesanan.saya');
+
 });
 
 // Rute Autentikasi & Dashboard Admin (UC-06)
