@@ -7,6 +7,7 @@ use App\Http\Controllers\PublicProfilController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\KeranjangCheckoutController;
 use App\Http\Controllers\PesananPelangganController;
+use App\Http\Controllers\AdminPesananController;
 
 // Rute Publik (UC-01 & UC-02)
 Route::get('/', [PublicProfilController::class, 'index'])->name('beranda');
@@ -45,5 +46,9 @@ Route::prefix('admin')->group(function () {
     Route::middleware('auth:admin')->group(function () {
         Route::get('/dashboard', [AuthAdminController::class, 'dashboard'])->name('admin.dashboard');
         Route::post('/logout', [AuthAdminController::class, 'logoutAdmin'])->name('admin.logout');
+         Route::get('/pesanan', [AdminPesananController::class, 'index'])->name('admin.pesanan.index');
+        Route::get('/pesanan/{id}/bukti', [AdminPesananController::class, 'bukti'])->name('admin.pesanan.bukti');
+        Route::post('/pesanan/{id}/terima', [AdminPesananController::class, 'terima'])->name('admin.pesanan.terima');
+        Route::post('/pesanan/{id}/tolak', [AdminPesananController::class, 'tolak'])->name('admin.pesanan.tolak');
     });
 });

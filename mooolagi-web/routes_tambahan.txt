@@ -1,5 +1,18 @@
-=== Di routes/web.php, di DALAM blok Route::middleware('auth:pelanggan')->group(...) yang dibuat pada Paket 2,
-=== tambahkan 2 baris ini tepat di bawah baris Route::get('/pesanan/{kode}', ...) ===
+=== LANGKAH A: di routes/web.php, di deretan use paling atas, tambahkan 1 baris ===
 
-    Route::post('/pesanan/{kode}/bukti', [PesananPelangganController::class, 'simpanBukti'])->name('pesanan.bukti');
-    Route::get('/pesanan', [PesananPelangganController::class, 'pesananSaya'])->name('pesanan.saya');
+use App\Http\Controllers\AdminPesananController;
+
+
+=== LANGKAH B: masih di routes/web.php, cari blok ini:
+
+    Route::middleware('auth:admin')->group(function () {
+        Route::get('/dashboard', ...
+        Route::post('/logout', ...
+    });
+
+=== lalu tambahkan 4 baris ini DI DALAM blok itu, tepat di bawah baris Route::post('/logout', ...) ===
+
+        Route::get('/pesanan', [AdminPesananController::class, 'index'])->name('admin.pesanan.index');
+        Route::get('/pesanan/{id}/bukti', [AdminPesananController::class, 'bukti'])->name('admin.pesanan.bukti');
+        Route::post('/pesanan/{id}/terima', [AdminPesananController::class, 'terima'])->name('admin.pesanan.terima');
+        Route::post('/pesanan/{id}/tolak', [AdminPesananController::class, 'tolak'])->name('admin.pesanan.tolak');

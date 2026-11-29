@@ -26,8 +26,8 @@
             // keadaan tiap tahap: done | active | wait
             $tahap = [
                 ['Pesanan Dibuat', 'done'],
-                ['Bukti Diunggah', $adaBukti ? 'done' : 'active'],
-                ['Pembayaran Valid', $valid ? 'done' : ($adaBukti ? 'active' : 'wait')],
+                ['Bukti Diunggah', ($adaBukti && $p->status_pembayaran !== 'Ditolak') ? 'done' : 'active'],
+                ['Pembayaran Valid', $valid ? 'done' : (($adaBukti && $p->status_pembayaran !== 'Ditolak') ? 'active' : 'wait')],
                 ['Pembuatan', $selesai ? 'done' : ($diproses ? 'active' : 'wait')],
                 ['Pengiriman File', $selesai ? 'done' : 'wait'],
             ];
