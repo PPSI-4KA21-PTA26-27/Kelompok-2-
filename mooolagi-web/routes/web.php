@@ -5,6 +5,8 @@ use App\Http\Controllers\AuthPelangganController;
 use App\Http\Controllers\KatalogController;
 use App\Http\Controllers\PublicProfilController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\KeranjangCheckoutController;
+use App\Http\Controllers\PesananPelangganController;
 
 // Rute Publik (UC-01 & UC-02)
 Route::get('/', [PublicProfilController::class, 'index'])->name('beranda');
@@ -20,6 +22,17 @@ Route::get('/register', [AuthPelangganController::class, 'showAuth'])->name('reg
 Route::post('/register', [AuthPelangganController::class, 'register'])->name('pelanggan.register');
 Route::post('/login', [AuthPelangganController::class, 'login'])->name('pelanggan.login');
 Route::post('/logout', [AuthPelangganController::class, 'logout'])->name('pelanggan.logout');
+
+// Rute Keranjang, Checkout, dan Invoice (UC-03) - Sprint 2, hanya untuk pelanggan yang sudah login
+Route::middleware('auth:pelanggan')->group(function () {
+    Route::post('/keranjang/tambah/{id}', [KeranjangCheckoutController::class, 'addToCart'])->name('keranjang.tambah');
+    Route::get('/keranjang', [KeranjangCheckoutController::class, 'keranjang'])->name('keranjang.index');
+    Route::patch('/keranjang/{id}', [KeranjangCheckoutController::class, 'ubahJumlah'])->name('keranjang.ubah');
+    Route::delete('/keranjang/{id}', [KeranjangCheckoutController::class, 'hapusItem'])->name('keranjang.hapus');
+    Route::get('/checkout', [KeranjangCheckoutController::class, 'checkout'])->name('checkout.form');
+    Route::post('/checkout', [KeranjangCheckoutController::class, 'simpanPesanan'])->name('checkout.simpan');
+    Route::get('/pesanan/{kode}', [PesananPelangganController::class, 'invoice'])->name('pesanan.invoice');
+});
 
 // Rute Autentikasi & Dashboard Admin (UC-06)
 Route::prefix('admin')->group(function () {

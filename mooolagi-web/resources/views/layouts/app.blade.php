@@ -10,6 +10,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="{{ asset('css/mooolagi.css') }}" rel="stylesheet">
+    <link href="{{ asset('css/sprint2.css') }}" rel="stylesheet">
 </head>
 <body class="d-flex flex-column min-vh-100">
 @php
@@ -35,6 +36,7 @@
 
                 <div class="mo-auth desk">
                     @if(Auth::guard('pelanggan')->check())
+                        <a href="{{ route('keranjang.index') }}" class="mo-btn mo-btn-outline">Keranjang @if(count(session('keranjang', [])))({{ count(session('keranjang', [])) }})@endif</a>
                         <span class="small fw-semibold">Halo, {{ Auth::guard('pelanggan')->user()->username_nama }}</span>
                         <form action="{{ route('pelanggan.logout') }}" method="POST">
                             @csrf
@@ -58,6 +60,7 @@
                 <a href="{{ route('testimoni') }}">Testimoni</a>
                 <a href="{{ route('kontak') }}">Kontak</a>
                 @if(Auth::guard('pelanggan')->check())
+                    <a href="{{ route('keranjang.index') }}" class="fw-semibold" style="color:var(--meadow)">Keranjang</a>
                     <form action="{{ route('pelanggan.logout') }}" method="POST">@csrf
                         <button type="submit" class="border-0 bg-transparent p-0 fw-semibold" style="color:var(--bubblegum)">Keluar</button></form>
                 @else

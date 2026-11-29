@@ -1,0 +1,19 @@
+=== LANGKAH A: di routes/web.php, di BARIS-BARIS use paling atas, tambahkan 2 baris ini ===
+
+use App\Http\Controllers\KeranjangCheckoutController;
+use App\Http\Controllers\PesananPelangganController;
+
+
+=== LANGKAH B: masih di routes/web.php, tempel blok ini tepat di bawah rute
+=== "Rute Autentikasi Pelanggan" (setelah Route::post('/logout' ...)) dan SEBELUM Route::prefix('admin') ===
+
+// Rute Keranjang, Checkout, dan Invoice (UC-03) - Sprint 2, hanya untuk pelanggan yang sudah login
+Route::middleware('auth:pelanggan')->group(function () {
+    Route::post('/keranjang/tambah/{id}', [KeranjangCheckoutController::class, 'addToCart'])->name('keranjang.tambah');
+    Route::get('/keranjang', [KeranjangCheckoutController::class, 'keranjang'])->name('keranjang.index');
+    Route::patch('/keranjang/{id}', [KeranjangCheckoutController::class, 'ubahJumlah'])->name('keranjang.ubah');
+    Route::delete('/keranjang/{id}', [KeranjangCheckoutController::class, 'hapusItem'])->name('keranjang.hapus');
+    Route::get('/checkout', [KeranjangCheckoutController::class, 'checkout'])->name('checkout.form');
+    Route::post('/checkout', [KeranjangCheckoutController::class, 'simpanPesanan'])->name('checkout.simpan');
+    Route::get('/pesanan/{kode}', [PesananPelangganController::class, 'invoice'])->name('pesanan.invoice');
+});
